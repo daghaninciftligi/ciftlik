@@ -1431,5 +1431,23 @@ function start(o){if(!E3){$('ti').textContent='Üç boyut açılamadı';$('tx').
  town(0);herd();let q=o;if(!q)try{q=JSON.parse(localStorage[KEY]||'null')}catch(e){}load(q);OK=1;while(S.ord.length<3)S.ord.push(S.n||S.lv>1?order():{need:[{bugday:2},{havuc:2},{bugday:1,havuc:1}][S.ord.length],pay:[8,10,9][S.ord.length],cool:0});layout();enB=innerWidth+'x'+innerHeight;size();icons();if(S.n)$('go').textContent='Devam et';cevBasla();look3('menu',1);document.fonts?.ready.then(()=>{if(mode=='menu')look3('menu',1)});requestAnimationFrame(frame)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>{S.at=Date.now();return S});hot?.ready?hot.ready(start):start(hot?.data);
 </script>
+<script>
+// kendi kendine yenilenme: açılışta ve uygulamaya dönünce yeni sürüm var mı bakar
+(()=>{const V='071bf665b7ea',t0=performance.now();let is=0,giz=0;
+const uygun=()=>!document.hidden&&!ZIY&&(mode=='menu'||mode=='play');
+async function bak(ilk){if(is||!uygun())return;is=1;try{
+ const b=new AbortController(),z=setTimeout(()=>b.abort(),12000),al=u=>fetch(u,{cache:'reload',signal:b.signal}).then(r=>{if(!r.ok)throw 0;return r});
+ try{const s=(await(await fetch('surum.json?t='+Date.now(),{cache:'no-store',signal:b.signal})).json()).s;
+  if(!/^[0-9a-f]{8,16}$/.test(s)||s==V)return;
+  let d='';try{d=sessionStorage.surum||''}catch(e){}if(d.split(':')[0]==s&&Date.now()-d.split(':')[1]<3e5)return;
+  const u=location.pathname+'?s='+s,[x]=await Promise.all([al(u).then(r=>r.text()),al(location.pathname).then(r=>r.text())]);
+  if(!x.includes("V='"+s+"'"))return; // yeni sayfa henüz ulaşmamış, sonra yine bakılır
+  if(!uygun()||mode=='play'&&performance.now()-(ilk?t0:giz)>15000)return;
+  try{sessionStorage.surum=s+':'+Date.now()}catch(e){}
+  toast('Yeni sürüm geldi\nOyun yenileniyor',1);if(mode=='play')save();setTimeout(()=>location.replace(u),900)
+ }finally{clearTimeout(z)}}catch(e){}finally{is=0}}
+if(/^http/.test(location.protocol)){bak(1);let g=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)g=Date.now();else if(g&&Date.now()-g>2e4){giz=performance.now();setTimeout(()=>bak(0),700)}})}
+})();
+</script>
 </body>
 </html>
